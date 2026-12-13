@@ -1,0 +1,37 @@
+[project]
+name = "shloka-tokenizer"
+version = "0.1.0"
+description = "Byte-level BPE tokenizer for Hindi, Telugu and English"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.10"
+dependencies = [
+    "datasets>=3.0",
+    "huggingface-hub>=0.30",
+    "indic-nlp-library>=0.92",
+    "tokenizers>=0.23",
+    "tqdm>=4.66",
+]
+
+[project.optional-dependencies]
+eval = ["tiktoken>=0.7"]
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.uv]
+# Some system and pyenv builds lack modules (such as lzma) that `datasets` needs
+python-preference = "only-managed"
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
